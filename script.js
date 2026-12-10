@@ -1,6 +1,6 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// BLOOM Supabase connection
+// BLOOM SUPABASE
 const SUPABASE_URL = "https://swsymkplcabspjmwbnul.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_SzjMrWilakik8kBfxGVqcw_CwFRPjgO";
@@ -22,7 +22,9 @@ let refreshTimer = null;
 let lookupTimer = null;
 let activePage = "overview";
 let isLoadingUser = false;
+let adminFormCreated = false;
 
+// HELPERS
 function safeText(value) {
   return String(value ?? "").replace(
     /[&<>"']/g,
@@ -35,6 +37,45 @@ function safeText(value) {
         "'": "&#039;",
       })[char],
   );
+}
+
+function showError(id, message) {
+  const element = $(id);
+  if (element) element.textContent = message || "";
+}
+
+function setBusy(button, busy, busyText = "Please wait…") {
+  if (!button) return;
+
+  if (busy) {
+    if (!button.dataset.originalHTML) {
+      button.dataset.originalHTML = button.innerHTML;
+    }
+    button.disabled = true;
+    button.textContent = busyText;
+  } else {
+    button.disabled = false;
+    if (button.dataset.originalHTML) {
+      button.innerHTML = button.dataset.originalHTML;
+      delete button.dataset.originalHTML;
+    }
+  }
+}
+
+function formatDate(value) {
+  return new Date(value).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function showSuccess(title, message) {
+  $("successTitle").textContent = title;
+  $("successMessage").textContent = message;
+  $("successModal").classList.remove("hidden");
 }
 
 function setAuthMode(register) {
@@ -63,54 +104,11 @@ function setAuthMode(register) {
   $("password").autocomplete = register ? "new-password" : "current-password";
 }
 
-function showError(id, message) {
-  const element = $(id);
-  if (element) element.textContent = message || "";
-}
-
 function showAuth(message = "") {
   stopLiveRefresh();
-
   $("appScreen").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
-
   showError("authError", message);
-}
-
-function showSuccess(title, message) {
-  $("successTitle").textContent = title;
-  $("successMessage").textContent = message;
-  $("successModal").classList.remove("hidden");
-}
-
-function formatDate(value) {
-  return new Date(value).toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function setBusy(button, busy, busyText = "Please wait…") {
-  if (!button) return;
-
-  if (busy) {
-    if (!button.dataset.originalHTML) {
-      button.dataset.originalHTML = button.innerHTML;
-    }
-
-    button.disabled = true;
-    button.textContent = busyText;
-  } else {
-    button.disabled = false;
-
-    if (button.dataset.originalHTML) {
-      button.innerHTML = button.dataset.originalHTML;
-      delete button.dataset.originalHTML;
-    }
-  }
 }
 
 async function getSessionUser() {
@@ -120,11 +118,10 @@ async function getSessionUser() {
   } = await supabase.auth.getUser();
 
   if (error) throw error;
-
   return user;
 }
 
-// LOAD USER AND DATABASE DATA
+// LOAD ACCOUNT FROM DATABASE
 async function loadCurrentUser() {
   if (isLoadingUser) return;
 
@@ -140,34 +137,26 @@ async function loadCurrentUser() {
       return;
     }
 
-    const [profileResult, walletResult, transactionResult, notificationResult] =
-      await Promise.all([
-        supabase
-          .from("profiles")
-          .select("id, username, full_name, account_number, role, created_at")
-          .eq("id", authUser.id)
-          .single(),
+    const [profileResult, walletResult, transactionResult] = await Promise.all([
+      supabase
+        .from("profiles")
+        .select("id, username, full_name, account_number, role, created_at")
+        .eq("id", authUser.id)
+        .single(),
 
-        supabase
-          .from("wallets")
-          .select("balance")
-          .eq("user_id", authUser.id)
-          .single(),
+      supabase
+        .from("wallets")
+        .select("balance")
+        .eq("user_id", authUser.id)
+        .single(),
 
-        supabase
-          .from("transactions")
-          .select("*")
-          .or(`sender_id.eq.${authUser.id},receiver_id.eq.${authUser.id}`)
-          .order("created_at", { ascending: false }),
+      supabase
+        .from("transactions")
+        .select("*")
+        .or(`sender_id.eq.${authUser.id},receiver_id.eq.${authUser.id}`)
+        .order("created_at", { ascending: false }),
+    ]);
 
-        supabase
-          .from("notifications")
-          .select("*")
-          .eq("user_id", authUser.id)
-          .order("created_at", { ascending: false }),
-      ]);
-
-    // Show the exact database error.
     if (profileResult.error) {
       throw new Error("Profile error: " + profileResult.error.message);
     }
@@ -180,21 +169,13 @@ async function loadCurrentUser() {
       throw new Error("Transactions error: " + transactionResult.error.message);
     }
 
-    if (notificationResult.error) {
-      throw new Error(
-        "Notifications error: " + notificationResult.error.message,
-      );
-    }
-
     const profile = profileResult.data;
     const wallet = walletResult.data;
 
-    if (!profile) {
-      throw new Error("Your BLOOM profile was not found.");
-    }
-
-    if (!wallet) {
-      throw new Error("Your wallet was not found in the database.");
+    if (!profile || !wallet) {
+      throw new Error(
+        "Your BLOOM account or wallet was not found. Please check the database setup.",
+      );
     }
 
     currentUser = {
@@ -206,7 +187,6 @@ async function loadCurrentUser() {
       role: profile.role,
       balance: Number(wallet.balance || 0),
       transactions: transactionResult.data || [],
-      notifications: notificationResult.data || [],
     };
 
     renderApp();
@@ -216,15 +196,15 @@ async function loadCurrentUser() {
   }
 }
 
-// AUTOMATIC DATA REFRESH
+// AUTOMATIC REFRESH
 function startLiveRefresh() {
   stopLiveRefresh();
 
   refreshTimer = window.setInterval(async () => {
-    if (!currentUser) return;
+    if (!currentUser || isLoadingUser) return;
 
     try {
-      const [wallet, transactions, notifications] = await Promise.all([
+      const [wallet, transactions] = await Promise.all([
         supabase
           .from("wallets")
           .select("balance")
@@ -236,21 +216,20 @@ function startLiveRefresh() {
           .select("*")
           .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`)
           .order("created_at", { ascending: false }),
-
-        supabase
-          .from("notifications")
-          .select("*")
-          .eq("user_id", currentUser.id)
-          .order("created_at", { ascending: false }),
       ]);
 
-      if (!wallet.error && !transactions.error && !notifications.error) {
-        currentUser.balance = Number(wallet.data.balance || 0);
-        currentUser.transactions = transactions.data || [];
-        currentUser.notifications = notifications.data || [];
-
-        renderApp();
+      if (wallet.error || transactions.error) {
+        console.error(
+          "BLOOM refresh error:",
+          wallet.error || transactions.error,
+        );
+        return;
       }
+
+      currentUser.balance = Number(wallet.data.balance || 0);
+      currentUser.transactions = transactions.data || [];
+
+      renderApp();
     } catch (error) {
       console.error("BLOOM refresh:", error);
     }
@@ -261,7 +240,6 @@ function stopLiveRefresh() {
   if (refreshTimer) {
     window.clearInterval(refreshTimer);
   }
-
   refreshTimer = null;
 }
 
@@ -277,24 +255,18 @@ function renderApp() {
   $("welcomeTitle").innerHTML = `Hello, ${safeText(firstName)}! <span>♡</span>`;
 
   $("userAvatar").textContent = firstName[0].toUpperCase();
-
   $("profileAvatar").textContent = firstName[0].toUpperCase();
 
   $("miniName").textContent = currentUser.name;
   $("miniUsername").textContent = "@" + currentUser.username;
-
   $("miniAccountNumber").textContent = currentUser.accountNumber;
 
   $("profileName").textContent = currentUser.name;
-
   $("profileUsername").textContent = "@" + currentUser.username;
-
   $("profileAccountNumber").textContent = currentUser.accountNumber;
-
   $("profileEmail").textContent = currentUser.email;
 
   $("cardHolder").textContent = currentUser.name.toUpperCase();
-
   $("balanceAmount").textContent = money(currentUser.balance);
 
   $("currentDate").textContent = new Intl.DateTimeFormat("en-GB", {
@@ -308,7 +280,6 @@ function renderApp() {
   renderNotifications();
   renderAdminTools();
 
-  // Keep the currently selected page.
   showPage(activePage);
 }
 
@@ -316,8 +287,8 @@ function renderApp() {
 function showPage(page) {
   activePage = page;
 
-  document.querySelectorAll(".page").forEach((p) => {
-    p.classList.add("hidden");
+  document.querySelectorAll(".page").forEach((element) => {
+    element.classList.add("hidden");
   });
 
   const target = $(page + "Page");
@@ -333,7 +304,7 @@ function showPage(page) {
   $("notificationPanel").classList.add("hidden");
 }
 
-// TRANSACTIONS
+// TRANSACTION HISTORY
 function renderTransactions() {
   const transactions = currentUser?.transactions || [];
 
@@ -393,38 +364,28 @@ function renderTransactions() {
 }
 
 // NOTIFICATIONS
+// Kept visually, without requiring a separate database table.
 function renderNotifications() {
-  const notifications = currentUser?.notifications || [];
+  $("notificationDot").style.display = "none";
 
-  $("notificationDot").style.display = notifications.some((n) => !n.read_at)
-    ? "block"
-    : "none";
-
-  $("notificationList").innerHTML = notifications.length
-    ? notifications
-        .map(
-          (n) => `
-        <div class="notification-item">
-          ${safeText(n.message)}
-          <small>${formatDate(n.created_at)}</small>
-        </div>
-      `,
-        )
-        .join("")
-    : `
-        <div class="empty-state">
-          No new notifications. ♡
-        </div>
-      `;
+  $("notificationList").innerHTML = `
+    <div class="empty-state">
+      No new notifications. ♡
+    </div>
+  `;
 }
 
-// ADMIN PANEL
+// ADMIN TOP-UP
 function renderAdminTools() {
-  const old = $("adminTools");
+  if (!currentUser || currentUser.role !== "admin") {
+    const old = $("adminTools");
+    if (old) old.remove();
+    adminFormCreated = false;
+    return;
+  }
 
-  if (old) old.remove();
-
-  if (currentUser.role !== "admin") return;
+  // Do not recreate the form every 7 seconds.
+  if (adminFormCreated && $("adminTools")) return;
 
   const panel = document.createElement("section");
 
@@ -444,12 +405,12 @@ function renderAdminTools() {
     </div>
 
     <form id="topupForm">
-      <label>Account to top up</label>
+      <label>Your account</label>
 
       <input
         id="topupUsername"
         value="${safeText(currentUser.username)}"
-        required
+        readonly
       />
 
       <label>Amount</label>
@@ -476,15 +437,14 @@ function renderAdminTools() {
   `;
 
   $("profilePage").appendChild(panel);
+  adminFormCreated = true;
 
   $("topupForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     showError("topupError", "");
 
-    const button = $("topupForm").querySelector("button[type=submit]");
-
-    const target = $("topupUsername").value.trim().replace(/^@/, "");
+    const button = $("topupForm").querySelector('button[type="submit"]');
 
     const amount = Number($("topupAmount").value);
 
@@ -497,7 +457,7 @@ function renderAdminTools() {
 
     try {
       const { error } = await supabase.rpc("bloom_topup", {
-        target_username: target,
+        target_username: currentUser.username,
         topup_amount: amount,
       });
 
@@ -505,15 +465,11 @@ function renderAdminTools() {
 
       await loadCurrentUser();
 
-      $("topupForm").reset();
-
-      if (currentUser) {
-        $("topupUsername").value = currentUser.username;
-      }
+      $("topupAmount").value = "";
 
       showSuccess(
         "Balance updated!",
-        `${money(amount)} has been added to @${target}.`,
+        `${money(amount)} has been added to your account.`,
       );
     } catch (error) {
       showError(
@@ -533,7 +489,6 @@ async function handleAuth(event) {
   showError("authError", "");
 
   const button = $("authSubmit");
-
   const email = $("email").value.trim().toLowerCase();
   const password = $("password").value;
 
@@ -593,7 +548,6 @@ async function handleAuth(event) {
 
       await loadCurrentUser();
     } else {
-      // LOGIN: use the existing Supabase account.
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -605,7 +559,6 @@ async function handleAuth(event) {
         throw new Error("Supabase did not return a user after login.");
       }
 
-      // Login succeeded. Now load the BLOOM database data.
       await loadCurrentUser();
     }
   } catch (error) {
@@ -638,6 +591,7 @@ $("logoutButton").addEventListener("click", async () => {
   }
 
   currentUser = null;
+  adminFormCreated = false;
 
   $("authForm").reset();
 
@@ -663,14 +617,13 @@ $("recipient").addEventListener("input", () => {
   const query = $("recipient").value.trim().replace(/^@/, "");
 
   selectedRecipient = null;
-
   $("recipientResult").classList.add("hidden");
 
   if (lookupTimer) {
     clearTimeout(lookupTimer);
   }
 
-  if (!query) return;
+  if (!query || !currentUser) return;
 
   lookupTimer = setTimeout(async () => {
     try {
@@ -682,7 +635,7 @@ $("recipient").addEventListener("input", () => {
 
       const found = Array.isArray(data) ? data[0] : data;
 
-      if (found && found.id !== currentUser?.id) {
+      if (found && found.id !== currentUser.id) {
         selectedRecipient = found;
 
         $("recipientResult").textContent =
@@ -696,7 +649,7 @@ $("recipient").addEventListener("input", () => {
   }, 300);
 });
 
-// TRANSFERS
+// SEND MONEY
 $("paymentForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -718,7 +671,7 @@ $("paymentForm").addEventListener("submit", async (event) => {
     return;
   }
 
-  const button = $("paymentForm").querySelector("button[type=submit]");
+  const button = $("paymentForm").querySelector('button[type="submit"]');
 
   setBusy(button, true, "Sending…");
 
@@ -739,7 +692,6 @@ $("paymentForm").addEventListener("submit", async (event) => {
     $("paymentForm").reset();
 
     selectedRecipient = null;
-
     $("recipientResult").classList.add("hidden");
 
     showSuccess(
@@ -756,26 +708,9 @@ $("paymentForm").addEventListener("submit", async (event) => {
   }
 });
 
-// NOTIFICATION BUTTON
-$("notificationButton").addEventListener("click", async () => {
+// NOTIFICATIONS PANEL
+$("notificationButton").addEventListener("click", () => {
   $("notificationPanel").classList.toggle("hidden");
-
-  if (!currentUser) return;
-
-  const { error } = await supabase
-    .from("notifications")
-    .update({
-      read_at: new Date().toISOString(),
-    })
-    .eq("user_id", currentUser.id)
-    .is("read_at", null);
-
-  if (error) {
-    console.error("BLOOM notifications:", error);
-    return;
-  }
-
-  await loadCurrentUser();
 });
 
 $("closeNotifications").addEventListener("click", () => {
@@ -805,14 +740,13 @@ $("copyAccount").addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(currentUser.accountNumber);
-
     $("copyAccount").textContent = "Copied! ♡";
   } catch {
     $("copyAccount").textContent = currentUser.accountNumber;
   }
 });
 
-// START APPLICATION IN LOGIN MODE
+// START APPLICATION
 setAuthMode(false);
 
 // AUTH STATE
@@ -820,11 +754,12 @@ supabase.auth.onAuthStateChange((event) => {
   if (event === "SIGNED_OUT") {
     stopLiveRefresh();
     currentUser = null;
+    adminFormCreated = false;
     showAuth();
   }
 });
 
-// CHECK EXISTING SESSION
+// RESTORE EXISTING SESSION
 loadCurrentUser().catch((error) => {
   console.error("BLOOM startup:", error);
 
