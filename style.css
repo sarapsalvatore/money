@@ -1,0 +1,1385 @@
+:root {
+  --pink: #f5a9c9;
+  --pink-dark: #df82ad;
+  --pink-light: #fff0f6;
+  --blue: #a9d8f6;
+  --blue-dark: #78b9e8;
+  --blue-light: #eff8ff;
+  --white: #ffffff;
+  --ink: #48445a;
+  --muted: #a09cad;
+  --border: #f1edf3;
+  --shadow: 0 15px 45px rgba(173, 139, 173, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #fffafd;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.background-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.45;
+}
+
+.shape-one {
+  width: 350px;
+  height: 350px;
+  background: #ffe3f0;
+  top: -180px;
+  right: -80px;
+}
+
+.shape-two {
+  width: 320px;
+  height: 320px;
+  background: #e2f3ff;
+  bottom: -180px;
+  left: -100px;
+}
+
+.shape-three {
+  width: 130px;
+  height: 130px;
+  background: #fff0d9;
+  top: 45%;
+  right: 3%;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 23px;
+  letter-spacing: 2px;
+  color: #565064;
+}
+
+.brand-symbol {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: linear-gradient(140deg, #f8c3d9, #b9ddf7);
+  color: white;
+  border-radius: 13px;
+  font-size: 26px;
+  box-shadow: 0 5px 15px #e9c9db;
+}
+
+.brand-symbol span {
+  position: absolute;
+  font-size: 11px;
+  top: 1px;
+  right: 2px;
+}
+
+/* AUTH */
+
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 35px 18px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #f7eaf1;
+  border-radius: 30px;
+  padding: 34px 38px 28px;
+  box-shadow: 0 25px 80px rgba(195, 152, 184, 0.14);
+  animation: rise 0.65s ease both;
+}
+
+.auth-card > .brand {
+  justify-content: center;
+}
+
+.auth-illustration {
+  display: grid;
+  place-items: center;
+  margin: 25px 0 22px;
+}
+
+.illustration-circle {
+  width: 190px;
+  height: 150px;
+  background: linear-gradient(135deg, #fff0f7, #edf8ff);
+  border-radius: 55px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform: rotate(-3deg);
+}
+
+.mini-card {
+  width: 145px;
+  height: 91px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f6b6d2, #c0def8);
+  padding: 12px;
+  color: white;
+  box-shadow: 0 12px 25px rgba(202, 151, 185, 0.3);
+  transform: rotate(7deg);
+}
+
+.mini-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.mini-card-chip {
+  margin-top: 12px;
+  width: 19px;
+  height: 14px;
+  border-radius: 4px;
+  background: #ffe8c7;
+}
+
+.mini-card-number {
+  margin-top: 9px;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.floating-heart,
+.floating-star {
+  position: absolute;
+  color: #e68eb5;
+  font-size: 25px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.heart-one {
+  top: 12px;
+  right: 17px;
+}
+.heart-two {
+  bottom: 8px;
+  left: 17px;
+  font-size: 17px;
+  animation-delay: 0.6s;
+}
+.star-one {
+  top: 5px;
+  left: 18px;
+  color: #83bde7;
+}
+.star-two {
+  bottom: 14px;
+  right: 20px;
+  color: #83bde7;
+  animation-delay: 1s;
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: block;
+  color: #cf91af;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.auth-heading h1 {
+  font-family: "Nunito", sans-serif;
+  font-size: 31px;
+  margin: 7px 0 3px;
+  color: #514a60;
+}
+
+.auth-heading p,
+.page-intro p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+form label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #625c70;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  background: #fffafd;
+  border: 1px solid #f0e9f0;
+  border-radius: 12px;
+  outline: none;
+  padding: 13px 14px;
+  font-size: 12px;
+  color: var(--ink);
+  transition: 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #e9a6c5;
+  box-shadow: 0 0 0 3px #fcebf3;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #c4bdca;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon > span {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  color: #d78cad;
+  font-weight: 800;
+}
+
+.input-with-icon input {
+  padding-left: 31px;
+}
+
+.primary-button {
+  border: none;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #eea3c4, #9ecdf0);
+  box-shadow: 0 7px 18px rgba(217, 157, 192, 0.23);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 157, 192, 0.32);
+}
+
+.primary-button span {
+  margin-left: 6px;
+}
+
+.switch-auth {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+.switch-auth button {
+  border: none;
+  background: none;
+  color: #d57da7;
+  font-weight: 800;
+  margin-left: 5px;
+}
+
+.tiny-note {
+  text-align: center;
+  font-size: 10px;
+  color: #c4b8c5;
+  margin-top: 23px;
+}
+
+.error-message {
+  color: #d66d8d;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+/* APP LAYOUT */
+
+.app-screen {
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.sidebar {
+  min-height: 100vh;
+  padding: 32px 19px 22px;
+  background: rgba(255, 255, 255, 0.84);
+  border-right: 1px solid #f5eaf1;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  padding: 0 5px;
+  margin-bottom: 56px;
+}
+
+.sidebar-label {
+  font-size: 9px;
+  color: #b6aebc;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.navigation {
+  display: grid;
+  gap: 7px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 12px;
+  color: #9992a4;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  transition: 0.2s;
+}
+
+.nav-item span {
+  font-size: 19px;
+  width: 20px;
+  text-align: center;
+}
+
+.nav-item:hover {
+  background: #fff3f8;
+  color: #d786aa;
+}
+
+.nav-item.active {
+  background: linear-gradient(100deg, #fff0f6, #eff8ff);
+  color: #cf80a5;
+  font-weight: 800;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-note {
+  border-radius: 15px;
+  padding: 16px;
+  background: linear-gradient(140deg, #fff0f6, #eff8ff);
+  margin-bottom: 20px;
+}
+
+.note-heart {
+  color: #df91b4;
+  font-size: 21px;
+}
+
+.sidebar-note p {
+  font-size: 11px;
+  font-weight: 800;
+  margin: 7px 0 3px;
+}
+
+.sidebar-note small {
+  color: #a49bac;
+  font-size: 9px;
+}
+
+.logout-button {
+  border: none;
+  background: transparent;
+  color: #a49bac;
+  font-size: 11px;
+  padding: 10px 12px;
+}
+
+.main-content {
+  min-width: 0;
+  padding: 32px 45px 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.top-date {
+  color: #b3aab9;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.topbar h2 {
+  font-family: "Nunito", sans-serif;
+  font-size: 24px;
+  margin-top: 4px;
+  color: #514b60;
+}
+
+.topbar h2 span {
+  color: #e79cbb;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.notification-button {
+  width: 39px;
+  height: 39px;
+  border: 1px solid #f3e8ef;
+  background: white;
+  border-radius: 13px;
+  color: #d98daf;
+  font-size: 20px;
+  position: relative;
+}
+
+#notificationDot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #8bc6ed;
+  border: 1px solid white;
+  border-radius: 50%;
+  top: 7px;
+  right: 7px;
+  display: none;
+}
+
+.user-avatar,
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f5c2d9, #b9def7);
+  color: white;
+  border-radius: 14px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+}
+
+.user-avatar {
+  width: 39px;
+  height: 39px;
+}
+
+.page {
+  animation: rise 0.35s ease both;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 17px;
+}
+
+.balance-card {
+  min-height: 190px;
+  border-radius: 20px;
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(115deg, #eda5c4, #b1d5f3);
+  box-shadow: 0 14px 28px rgba(210, 157, 190, 0.19);
+}
+
+.balance-top,
+.mini-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.balance-status {
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.balance-amount {
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 900;
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.balance-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: 0.85;
+  position: relative;
+  z-index: 1;
+}
+
+.balance-decoration {
+  font-size: 22px;
+}
+
+.balance-decoration-circle {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  right: -60px;
+  bottom: -115px;
+}
+
+.account-mini-card {
+  background: white;
+  border: 1px solid #f3eaf0;
+  border-radius: 20px;
+  padding: 23px;
+  box-shadow: var(--shadow);
+}
+
+.mini-card-heading {
+  color: #b5a9b9;
+}
+
+.mini-card-heading span:last-child {
+  color: #e5a0bf;
+  font-size: 17px;
+}
+
+.account-mini-name {
+  font-family: "Nunito", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  margin-top: 24px;
+}
+
+.account-mini-username {
+  font-size: 11px;
+  color: #cf91b1;
+  margin-top: 1px;
+}
+
+.account-mini-number {
+  border-top: 1px solid #f3edf2;
+  margin-top: 18px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.account-mini-number span {
+  color: #b5adba;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.account-mini-number strong {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* SECTIONS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 36px 0 15px;
+}
+
+.section-heading h3 {
+  font-family: "Nunito", sans-serif;
+  font-size: 19px;
+  margin-top: 4px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.action-card {
+  text-align: left;
+  border: 1px solid transparent;
+  padding: 17px;
+  border-radius: 16px;
+  transition: 0.2s;
+}
+
+.action-card:hover {
+  transform: translateY(-3px);
+}
+
+.pink-action {
+  background: #fff0f6;
+  border-color: #f9e4ed;
+}
+.blue-action {
+  background: #eff8ff;
+  border-color: #e2f1fc;
+}
+.lavender-action {
+  background: #f5f1ff;
+  border-color: #ede6ff;
+}
+
+.action-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: white;
+  border-radius: 11px;
+  color: #d88eae;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.blue-action .action-icon {
+  color: #7eb7e0;
+}
+.lavender-action .action-icon {
+  color: #aa99d4;
+}
+
+.action-card strong,
+.action-card small {
+  display: block;
+}
+
+.action-card strong {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.action-card small {
+  font-size: 9px;
+  color: #a69eaf;
+}
+
+.transaction-heading {
+  margin-top: 34px;
+}
+
+.text-button {
+  background: none;
+  border: none;
+  color: #cf88aa;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.transaction-box {
+  background: white;
+  border: 1px solid #f2eaf0;
+  border-radius: 16px;
+  padding: 5px 19px;
+  box-shadow: var(--shadow);
+}
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f0f4;
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+.transaction-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0f6;
+  color: #d98caf;
+  font-size: 18px;
+}
+
+.transaction-icon.incoming {
+  background: #eff8ff;
+  color: #83bce3;
+}
+
+.transaction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-info strong {
+  display: block;
+  font-size: 11px;
+}
+
+.transaction-info small {
+  display: block;
+  color: #aaa2b1;
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.transaction-amount {
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.transaction-amount.positive {
+  color: #72b9a2;
+}
+.transaction-amount.negative {
+  color: #d18ba9;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 38px 15px;
+  color: #b9b0bd;
+  font-size: 12px;
+}
+
+.empty-state span {
+  display: block;
+  font-size: 28px;
+  color: #e6a3c0;
+  margin-bottom: 10px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 9px;
+  color: #c1b8c4;
+  padding: 32px 0 5px;
+}
+
+.footer span {
+  color: #e59dbb;
+}
+
+/* PAYMENT PAGE */
+
+.page-intro {
+  margin: 10px 0 28px;
+}
+
+.page-intro h2 {
+  font-family: "Nunito", sans-serif;
+  font-size: 29px;
+  margin: 6px 0;
+}
+
+.page-intro h2 span {
+  color: #e69cba;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(210px, 0.7fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.form-card,
+.payment-side-card,
+.profile-card {
+  background: white;
+  border: 1px solid #f2eaf0;
+  border-radius: 19px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.form-card-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.form-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 22px;
+}
+
+.pink-icon {
+  background: #fff0f6;
+  color: #dc91b2;
+}
+
+.form-card-heading strong,
+.form-card-heading small {
+  display: block;
+}
+
+.form-card-heading strong {
+  font-size: 13px;
+}
+.form-card-heading small {
+  font-size: 10px;
+  color: #aaa2b1;
+  margin-top: 4px;
+}
+
+.optional {
+  color: #b8b0be;
+  font-weight: 400;
+}
+
+.amount-input {
+  position: relative;
+}
+
+.amount-input input {
+  padding-right: 65px;
+}
+
+.amount-input span {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  color: #b3aab9;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.recipient-result {
+  margin-top: 8px;
+  padding: 11px;
+  border-radius: 10px;
+  background: #eff8ff;
+  color: #659fc8;
+  font-size: 11px;
+}
+
+.payment-side-card {
+  background: linear-gradient(150deg, #fff0f6, #edf7ff);
+  text-align: center;
+  padding: 35px 22px;
+}
+
+.side-heart {
+  font-size: 48px;
+  color: #e59abc;
+  margin-bottom: 12px;
+}
+
+.payment-side-card h3 {
+  font-family: "Nunito", sans-serif;
+  font-size: 19px;
+}
+
+.payment-side-card p {
+  color: #a79eaf;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 9px;
+}
+
+.side-decoration {
+  color: #d995b4;
+  font-size: 17px;
+  margin-top: 28px;
+}
+
+/* CARD */
+
+.virtual-card {
+  width: min(100%, 410px);
+  aspect-ratio: 1.6;
+  border-radius: 23px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(125deg, #f3aac8 0%, #d2bde9 48%, #9dcff0 100%);
+  box-shadow: 0 20px 45px rgba(200, 150, 195, 0.25);
+}
+
+.virtual-card-top,
+.virtual-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.virtual-brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+}
+
+.virtual-brand span {
+  font-size: 11px;
+}
+.virtual-card-type {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.chip {
+  width: 36px;
+  height: 27px;
+  background: #fce8cb;
+  border-radius: 6px;
+  margin-top: 35px;
+  position: relative;
+  z-index: 1;
+}
+
+.chip span {
+  display: block;
+  height: 1px;
+  background: #d7c3a5;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+}
+
+.virtual-card-number {
+  margin-top: 13px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.virtual-card-bottom {
+  margin-top: 19px;
+}
+
+.virtual-card-bottom small,
+.virtual-card-bottom strong {
+  display: block;
+}
+
+.virtual-card-bottom small {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  opacity: 0.8;
+}
+.virtual-card-bottom strong {
+  font-size: 10px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.mastercard-circles {
+  display: flex;
+  margin-right: 5px;
+}
+
+.mastercard-circles i {
+  display: block;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.mastercard-circles i + i {
+  margin-left: -9px;
+  opacity: 0.55;
+}
+
+.card-orb {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  right: -80px;
+  bottom: -130px;
+}
+
+/* PROFILE */
+
+.profile-card {
+  max-width: 430px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 13px;
+  border-radius: 24px;
+  font-size: 28px;
+}
+
+.profile-card h3 {
+  font-family: "Nunito", sans-serif;
+  font-size: 21px;
+}
+
+.profile-card > p {
+  color: #d38eaf;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.profile-details {
+  margin-top: 25px;
+  text-align: left;
+  border-top: 1px solid #f3edf2;
+}
+
+.profile-details div {
+  padding: 15px 0;
+  border-bottom: 1px solid #f3edf2;
+}
+
+.profile-details span,
+.profile-details strong {
+  display: block;
+}
+
+.profile-details span {
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  color: #b3aab9;
+  margin-bottom: 6px;
+}
+
+.profile-details strong {
+  font-size: 11px;
+}
+
+.secondary-button {
+  background: #fff0f6;
+  color: #d38aaa;
+  border: 1px solid #f6e1eb;
+  border-radius: 11px;
+  padding: 12px 17px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+/* NOTIFICATIONS + MODALS */
+
+.notification-panel {
+  position: absolute;
+  z-index: 5;
+  right: 75px;
+  top: 90px;
+  width: min(340px, calc(100vw - 30px));
+  background: white;
+  border: 1px solid #f2eaf0;
+  box-shadow: 0 15px 50px rgba(120, 90, 120, 0.15);
+  border-radius: 17px;
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.panel-heading button,
+.modal-close {
+  border: none;
+  background: none;
+  color: #b7aeba;
+  font-size: 22px;
+}
+
+.notification-item {
+  padding: 12px 0;
+  border-top: 1px solid #f5eff4;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.notification-item small {
+  display: block;
+  color: #b4aab8;
+  margin-top: 4px;
+  font-size: 9px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(68, 56, 76, 0.25);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.success-modal {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 35px 30px 28px;
+  border-radius: 25px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(100, 70, 100, 0.2);
+  animation: rise 0.4s ease both;
+}
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 13px;
+}
+
+.success-illustration {
+  width: 75px;
+  height: 75px;
+  border-radius: 25px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  font-size: 43px;
+  color: #df92b4;
+  background: linear-gradient(135deg, #fff0f6, #eff8ff);
+}
+
+.success-modal h2 {
+  font-family: "Nunito", sans-serif;
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.success-modal p {
+  color: #a59cab;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+.gift-decoration {
+  color: #e8a3c1;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.gift-icon {
+  font-size: 43px;
+  margin-bottom: 14px;
+}
+
+.gift-amount {
+  font-family: "Nunito", sans-serif;
+  color: #db8fb2;
+  font-size: 31px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+/* ANIMATIONS */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-7px) rotate(8deg);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .app-screen {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .main-content {
+    padding: 28px 25px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .app-screen {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    z-index: 10;
+    padding: 8px 7px calc(8px + env(safe-area-inset-bottom));
+    border-right: none;
+    border-top: 1px solid #f1e8ef;
+    background: rgba(255, 255, 255, 0.97);
+  }
+  .sidebar-brand,
+  .sidebar-label,
+  .sidebar-bottom {
+    display: none;
+  }
+  .navigation {
+    display: flex;
+    justify-content: space-around;
+    gap: 2px;
+  }
+  .nav-item {
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 5px;
+    font-size: 8px;
+    flex: 1;
+    text-align: center;
+  }
+  .nav-item span {
+    font-size: 18px;
+  }
+  .main-content {
+    padding: 24px 17px 100px;
+  }
+  .topbar {
+    margin-bottom: 25px;
+  }
+  .topbar h2 {
+    font-size: 21px;
+  }
+  .quick-actions {
+    gap: 8px;
+  }
+  .action-card {
+    padding: 12px 9px;
+  }
+  .action-card strong {
+    font-size: 10px;
+  }
+  .action-card small {
+    font-size: 8px;
+  }
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+  .payment-side-card {
+    display: none;
+  }
+  .notification-panel {
+    top: 80px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+  .balance-card {
+    padding: 21px;
+  }
+  .account-mini-card {
+    padding: 19px;
+  }
+  .balance-status {
+    font-size: 7px;
+  }
+}
+.demo-disclaimer {
+  color: #aaa2b1;
+  font-size: 10px;
+  margin-top: 15px;
+}

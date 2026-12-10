@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLOOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-shapes">
+      <span class="shape shape-one"></span>
+      <span class="shape shape-two"></span>
+      <span class="shape shape-three"></span>
+    </div>
+
+    <main id="authScreen" class="auth-screen">
+      <section class="auth-card">
+        <div class="brand">
+          <div class="brand-symbol">b<span>✳</span></div>
+          <span>BLOOM</span>
+        </div>
+
+        <div class="auth-illustration">
+          <div class="illustration-circle">
+            <div class="mini-card">
+              <div class="mini-card-top">
+                <span>BLOOM</span>
+                <span>♡</span>
+              </div>
+              <div class="mini-card-chip"></div>
+              <div class="mini-card-number">
+                •••• &nbsp; •••• &nbsp; •••• &nbsp; 2048
+              </div>
+            </div>
+            <div class="floating-heart heart-one">♡</div>
+            <div class="floating-heart heart-two">♥</div>
+            <div class="floating-star star-one">✦</div>
+            <div class="floating-star star-two">✧</div>
+          </div>
+        </div>
+
+        <div class="auth-heading">
+          <span class="eyebrow">A LITTLE SPACE FOR YOUR MONEY</span>
+          <h1 id="authTitle">Hello, lovely.</h1>
+          <p id="authDescription">Your little account is waiting for you.</p>
+        </div>
+
+        <form id="authForm">
+          <div id="registerFields">
+            <label>Your name</label>
+            <input
+              id="fullName"
+              type="text"
+              placeholder="e.g. Sunshine"
+              autocomplete="name"
+            />
+
+            <label>Choose a username</label>
+            <div class="input-with-icon">
+              <span>@</span>
+              <input
+                id="username"
+                type="text"
+                placeholder="yourusername"
+                autocomplete="username"
+              />
+            </div>
+          </div>
+
+          <label>Email address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="hello@example.com"
+            autocomplete="email"
+            required
+          />
+
+          <label>Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="At least 6 characters"
+            autocomplete="current-password"
+            required
+          />
+
+          <p id="authError" class="error-message"></p>
+          <button class="primary-button" type="submit" id="authSubmit">
+            Create my account <span>♡</span>
+          </button>
+        </form>
+
+        <p class="switch-auth">
+          <span id="switchText">Already have an account?</span>
+          <button id="switchAuth" type="button">Log in</button>
+        </p>
+        <p class="tiny-note">Made with a little extra love. ♡</p>
+      </section>
+    </main>
+
+    <main id="appScreen" class="app-screen hidden">
+      <aside class="sidebar">
+        <div class="brand sidebar-brand">
+          <div class="brand-symbol">b<span>✳</span></div>
+          <span>BLOOM</span>
+        </div>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="navigation">
+          <button class="nav-item active" data-page="overview">
+            <span>⌂</span> Overview
+          </button>
+          <button class="nav-item" data-page="payments">
+            <span>↗</span> Payments
+          </button>
+          <button class="nav-item" data-page="transactions">
+            <span>↔</span> Transactions
+          </button>
+          <button class="nav-item" data-page="cards">
+            <span>▣</span> My card
+          </button>
+          <button class="nav-item" data-page="profile">
+            <span>♡</span> My account
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-heart">♡</span>
+            <p>A little reminder</p>
+            <small>You deserve good things.</small>
+          </div>
+          <button id="logoutButton" class="logout-button">
+            ↪ &nbsp; Log out
+          </button>
+        </div>
+      </aside>
+
+      <section class="main-content">
+        <header class="topbar">
+          <div>
+            <span class="top-date" id="currentDate"></span>
+            <h2 id="welcomeTitle">Hello, lovely! <span>♡</span></h2>
+          </div>
+          <div class="topbar-right">
+            <button
+              class="notification-button"
+              id="notificationButton"
+              aria-label="Notifications"
+            >
+              ♡<span id="notificationDot"></span>
+            </button>
+            <div class="user-avatar" id="userAvatar">S</div>
+          </div>
+        </header>
+
+        <div id="notificationPanel" class="notification-panel hidden">
+          <div class="panel-heading">
+            <strong>Your notifications</strong>
+            <button id="closeNotifications">×</button>
+          </div>
+          <div id="notificationList"></div>
+        </div>
+
+        <section id="overviewPage" class="page">
+          <div class="hero-grid">
+            <div class="balance-card">
+              <div class="balance-top">
+                <span>YOUR BALANCE</span>
+                <span class="balance-status">● ACTIVE ACCOUNT</span>
+              </div>
+              <div class="balance-amount" id="balanceAmount">€0.00</div>
+              <div class="balance-bottom">
+                <span>Available balance</span>
+                <span class="balance-decoration">♡</span>
+              </div>
+              <div class="balance-decoration-circle"></div>
+            </div>
+
+            <div class="account-mini-card">
+              <div class="mini-card-heading">
+                <span>YOUR BLOOM ACCOUNT</span>
+                <span>✦</span>
+              </div>
+              <div class="account-mini-name" id="miniName">Your name</div>
+              <div class="account-mini-username" id="miniUsername">
+                @username
+              </div>
+              <div class="account-mini-number">
+                <span>ACCOUNT NUMBER</span>
+                <strong id="miniAccountNumber">•••• ••••</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">A FEW LITTLE THINGS</span>
+              <h3>Quick actions</h3>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="action-card pink-action" data-go="payments">
+              <span class="action-icon">↗</span>
+              <strong>Send money</strong>
+              <small>Send a little something</small>
+            </button>
+            <button class="action-card blue-action" data-go="transactions">
+              <span class="action-icon">↔</span>
+              <strong>Activity</strong>
+              <small>See your transactions</small>
+            </button>
+            <button class="action-card lavender-action" data-go="cards">
+              <span class="action-icon">▣</span>
+              <strong>My card</strong>
+              <small>Your pretty little card</small>
+            </button>
+          </div>
+
+          <div class="section-heading transaction-heading">
+            <div>
+              <span class="eyebrow">THE LATEST</span>
+              <h3>Recent activity</h3>
+            </div>
+            <button class="text-button" data-go="transactions">
+              See all →
+            </button>
+          </div>
+
+          <div class="transaction-box" id="recentTransactions"></div>
+        </section>
+
+        <section id="paymentsPage" class="page hidden">
+          <div class="page-intro">
+            <span class="eyebrow">A LITTLE SOMETHING</span>
+            <h2>Send money <span>♡</span></h2>
+            <p>Find someone by their username or account number.</p>
+          </div>
+
+          <div class="payment-layout">
+            <div class="form-card">
+              <div class="form-card-heading">
+                <span class="form-icon pink-icon">↗</span>
+                <div>
+                  <strong>New payment</strong
+                  ><small>Who are we sending it to?</small>
+                </div>
+              </div>
+
+              <form id="paymentForm">
+                <label>Recipient</label>
+                <input
+                  id="recipient"
+                  placeholder="@username or account number"
+                  required
+                />
+                <div id="recipientResult" class="recipient-result hidden"></div>
+
+                <label>Amount</label>
+                <div class="amount-input">
+                  <input
+                    id="paymentAmount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    required
+                  />
+                  <span>EUR €</span>
+                </div>
+
+                <label>Message <span class="optional">(optional)</span></label>
+                <textarea
+                  id="paymentNote"
+                  placeholder="A little note for them... ♡"
+                  rows="3"
+                ></textarea>
+
+                <p id="paymentError" class="error-message"></p>
+                <button type="submit" class="primary-button">
+                  Send payment <span>♡</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="payment-side-card">
+              <div class="side-heart">♡</div>
+              <h3>Sending love?</h3>
+              <p>Every little transfer deserves a little note.</p>
+              <div class="side-decoration">✦ &nbsp; ♡ &nbsp; ✧</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="transactionsPage" class="page hidden">
+          <div class="page-intro">
+            <span class="eyebrow">YOUR MONEY JOURNEY</span>
+            <h2>Transactions <span>♡</span></h2>
+            <p>All the little things that happened in your account.</p>
+          </div>
+          <div
+            class="transaction-box full-transactions"
+            id="allTransactions"
+          ></div>
+        </section>
+
+        <section id="cardsPage" class="page hidden">
+          <div class="page-intro">
+            <span class="eyebrow">MADE FOR YOU</span>
+            <h2>Your card <span>♡</span></h2>
+            <p>A little card with your name on it.</p>
+          </div>
+          <div class="virtual-card">
+            <div class="virtual-card-top">
+              <div class="virtual-brand">BLOOM <span>✳</span></div>
+              <span class="virtual-card-type">DEBIT</span>
+            </div>
+            <div class="chip"><span></span></div>
+            <div class="virtual-card-number">
+              •••• &nbsp; •••• &nbsp; •••• &nbsp; <span>2048</span>
+            </div>
+            <div class="virtual-card-bottom">
+              <div>
+                <small>CARDHOLDER</small
+                ><strong id="cardHolder">YOUR NAME</strong>
+              </div>
+              <div class="mastercard-circles"><i></i><i></i></div>
+            </div>
+            <div class="card-orb"></div>
+          </div>
+          <p class="demo-disclaimer">
+            Illustrative virtual card. Not a real payment card.
+          </p>
+        </section>
+
+        <section id="profilePage" class="page hidden">
+          <div class="page-intro">
+            <span class="eyebrow">ALL ABOUT YOU</span>
+            <h2>My account <span>♡</span></h2>
+            <p>Your little corner of BLOOM.</p>
+          </div>
+          <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">S</div>
+            <h3 id="profileName">Your name</h3>
+            <p id="profileUsername">@username</p>
+            <div class="profile-details">
+              <div>
+                <span>ACCOUNT NUMBER</span
+                ><strong id="profileAccountNumber"></strong>
+              </div>
+              <div>
+                <span>EMAIL ADDRESS</span><strong id="profileEmail"></strong>
+              </div>
+            </div>
+            <button id="copyAccount" class="secondary-button">
+              Copy account number
+            </button>
+          </div>
+        </section>
+
+        <footer class="footer">
+          BLOOM <span>♡</span> A little space for lovely things.
+        </footer>
+      </section>
+    </main>
+
+    <div id="successModal" class="modal-overlay hidden">
+      <div class="success-modal">
+        <button class="modal-close" id="closeSuccess">×</button>
+        <div class="success-illustration">♡</div>
+        <span class="eyebrow">ALL DONE!</span>
+        <h2 id="successTitle">Payment sent!</h2>
+        <p id="successMessage">Your payment was completed.</p>
+        <button class="primary-button" id="successOkay">Lovely! ♡</button>
+      </div>
+    </div>
+
+    <div id="giftModal" class="modal-overlay hidden">
+      <div class="success-modal gift-modal">
+        <button class="modal-close" id="closeGift">×</button>
+        <div class="gift-decoration">✦ ♡ ✦</div>
+        <div class="gift-icon">🎀</div>
+        <span class="eyebrow">A LITTLE SURPRISE</span>
+        <h2>You received a gift!</h2>
+        <div class="gift-amount" id="giftAmount">€10,000.00</div>
+        <p id="giftMessage"></p>
+        <button class="primary-button" id="giftOkay">Open my account ♡</button>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
